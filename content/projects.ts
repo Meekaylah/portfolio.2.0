@@ -42,7 +42,7 @@ export const projects: Project[] = [
   },
   {
     id: "movie-app",
-    kind: "website",
+    kind: "webapp",
     title: "MovieBox",
     description: "A movie discovery site with a rotating featured banner and live film data from TMDB.",
     stack: "React, Vite, React Router, TMDB API",
