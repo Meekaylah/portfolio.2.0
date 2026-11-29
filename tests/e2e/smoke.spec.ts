@@ -6,6 +6,14 @@ test("the home page loads", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Selected work" })).toBeAttached();
 });
 
+test("the footer links to the site's source, in a new tab", async ({ page }) => {
+    await page.goto("/");
+    const source = page.getByRole("contentinfo").getByRole("link", { name: /View source on GitHub/ });
+    await expect(source).toHaveAttribute("href", "https://github.com/Meekaylah/portfolio.2.0");
+    await expect(source).toHaveAttribute("target", "_blank");
+    await expect(source).toHaveAttribute("rel", "noopener noreferrer");
+});
+
 test.describe("on a phone", () => {
     test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
