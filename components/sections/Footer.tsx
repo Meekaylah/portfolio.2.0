@@ -1,3 +1,4 @@
+import { GitHubMark } from "@/components/ui/GitHubMark";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { site } from "@/content/site";
 
@@ -47,9 +48,24 @@ export function Footer() {
               underlineHeight={16}
             />
           </a>
-          <p className="text-caption text-on-ink-muted">
-            © {new Date().getFullYear()} {site.legalName} · {site.footer.location}
-          </p>
+          <div className="text-caption text-on-ink-muted">
+            <p>
+              © {new Date().getFullYear()} {site.legalName} · {site.footer.location}
+            </p>
+            <p>
+              {site.footer.builtWith} ·{" "}
+              <a
+                href={site.footer.sourceRepo.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={site.footer.sourceRepo.ariaLabel}
+                className="inline-flex items-center gap-1 whitespace-nowrap text-on-ink-muted transition-colors duration-150 hover:text-on-ink"
+              >
+                {site.footer.sourceRepo.label}
+                <GitHubMark size={14} />
+              </a>
+            </p>
+          </div>
         </div>
 
         <div className="flex gap-18 max-stack:gap-12">

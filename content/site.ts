@@ -38,7 +38,11 @@ export type SiteContent = {
       sent: string;
     };
   };
-  footer: { location: string };
+  footer: {
+    location: string;
+    builtWith: string;
+    sourceRepo: { label: string; ariaLabel: string; href: string };
+  };
 };
 
 export const site: SiteContent = {
@@ -48,11 +52,11 @@ export const site: SiteContent = {
   metadata: {
     title: "Michaela Usanga - Software Engineer & Product Builder",
     description:
-      "Michaela Usanga is a software engineer and web developer specializing in building modern, responsive software. Explore her portfolio to see her projects and skills.",
+      "Michaela Usanga is a software engineer and web developer specializing in building modern, responsive software. Explore her portfolio to see her projects, CV and skills. Contact her for software engineering roles or to discuss your project.",
   },
   hero: {
     lead: "Hi, I'm Michaela,",
-    rest: "a software engineer who builds user friendly interfaces.",
+    rest: "a software engineer building products that people enjoy.",
     cta: "Say hello",
     availability: "Open to software engineering roles",
     location: "United Kingdom",
@@ -100,5 +104,14 @@ export const site: SiteContent = {
       sent: "Thank you, your message is on its way. I'll reply as soon as I can.",
     },
   },
-  footer: { location: "United Kingdom" },
+  footer: {
+    location: "United Kingdom",
+    builtWith:
+      "Built with Next.js, TypeScript, Tailwind CSS, and Playwright",
+    sourceRepo: {
+      label: "View on",
+      ariaLabel: "View source on GitHub (opens in a new tab)",
+      href: "https://github.com/Meekaylah/portfolio.2.0",
+    },
+  },
 };
