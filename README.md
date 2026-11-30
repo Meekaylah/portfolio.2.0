@@ -55,7 +55,7 @@ All the words, links and projects live in [`content/`](content), so the site can
 
 - [`content/site.ts`](content/site.ts): name, headline, availability, email, links and the copy for each section.
 - [`content/projects.ts`](content/projects.ts): the Selected work cards. Give a project a `video` and its card plays a muted preview on hover; without one it stays a still.
-- [`content/notes.ts`](content/notes.ts): testimonials. The Kind words section adapts to zero, one or several notes.
+- [`content/notes.json`](content/notes.json): testimonials. The Kind words section adapts to zero, one or several notes.
 
 ## Project structure
 

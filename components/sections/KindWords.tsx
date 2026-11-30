@@ -1,5 +1,6 @@
 import { FloatIn } from "@/components/ui/FloatIn";
 import { notes as allNotes, type Note } from "@/content/notes";
+import { site } from "@/content/site";
 import { LoveANote, NoteBody, Sheet } from "./Letter";
 import { NotesTabs } from "./NotesTabs";
 
@@ -28,16 +29,9 @@ function EmptyLetter() {
         <span className="h-6.5 w-0.5 animate-blink bg-pink motion-reduce:animate-none" />
       </div>
       <div className="flex-1" />
-      <div className="mt-10 flex flex-wrap items-end justify-between gap-5">
-        <div className="flex flex-col gap-1.5">
-          <p className="font-display text-[1.1875rem] text-ink-muted">— you?</p>
-          <p className="max-w-90 text-small text-ink-soft">
-            If we&apos;ve worked together, I&apos;d love to hear how it went. A couple of sentences is plenty.
-          </p>
-        </div>
-        <a href="https://www.linkedin.com/in/michaela-usanga/edit/forms/recommendation/write" target="_blank" rel="noopener noreferrer" className="btn">
-          Write me a note
-        </a>
+      <div className="mt-10 flex flex-col gap-1.5">
+        <p className="font-display text-[1.1875rem] text-ink-muted">— you?</p>
+        <LoveANote lead={site.words.invite.emptyLead} className="max-w-120" />
       </div>
     </Sheet>
   );

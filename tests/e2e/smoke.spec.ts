@@ -14,6 +14,26 @@ test("the footer links to the site's source, in a new tab", async ({ page }) => 
     await expect(source).toHaveAttribute("rel", "noopener noreferrer");
 });
 
+test("?recommend opens the note dialog, and Esc closes it", async ({ page }) => {
+    await page.goto("/?recommend");
+    const dialog = page.getByRole("dialog", { name: "Leave a note" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByLabel("Full name")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+});
+
+test("closing the note dialog returns focus to the link that opened it", async ({ page }) => {
+    await page.goto("/");
+    const link = page.locator("#words").getByRole("button", { name: "Leave a note here" });
+    await link.click();
+    const dialog = page.getByRole("dialog", { name: "Leave a note" });
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(link).toBeFocused();
+});
+
 test.describe("on a phone", () => {
     test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 

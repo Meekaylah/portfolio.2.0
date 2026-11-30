@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
 import type { Note } from "@/content/notes";
+import { site } from "@/content/site";
+import { RecommendButton } from "./RecommendDialog";
+
+const link = "link-mark inline-flex min-h-11 items-center text-ink";
 
 /* The ruled sheet with its pink paperclip. Tilted on wide screens, straight once stacked. */
 export function Sheet({
@@ -53,13 +57,18 @@ export function NoteBody({ note }: { note: Note }) {
   );
 }
 
-export function LoveANote() {
+/* Two ways to leave a note: here on the site, or on LinkedIn. */
+export function LoveANote({ lead = site.words.invite.lead, className = "mt-6" }: { lead?: string; className?: string }) {
+  const { invite } = site.words;
   return (
-    <p className="mt-6 text-small text-ink-soft">
-      Worked with me?{" "}
-      <a href="https://www.linkedin.com/in/michaela-usanga/edit/forms/recommendation/write" target="_blank" rel="noopener noreferrer" className="link-mark inline-flex min-h-11 items-center text-ink">
-        I&apos;d love a note
+    <p className={`text-small text-ink-soft ${className}`}>
+      {/* The lead sits on its own line so the two links stay together */}
+      <span className="block">{lead}</span>
+      <RecommendButton className={link}>{invite.note}</RecommendButton>, or{" "}
+      <a href={site.links.recommend} target="_blank" rel="noopener noreferrer" aria-label={invite.linkedinAriaLabel} className={link}>
+        {invite.linkedin}
       </a>
+      .
     </p>
   );
 }

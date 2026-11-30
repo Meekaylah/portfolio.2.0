@@ -17,6 +17,8 @@ export type SiteContent = {
     cv: string;
     github: string;
     linkedin: string;
+    /** LinkedIn's "write a recommendation" form for Michaela. */
+    recommend: string;
     bookCall: string;
   };
   help: {
@@ -24,6 +26,28 @@ export type SiteContent = {
     note: string;
     teams: { eyebrow: string; title: string; body: string; points: string[]; cta: string };
     clients: { eyebrow: string; title: string; body: string[]; cta: string };
+  };
+  words: {
+    /** The sentence under the notes: a lead, then the two links. */
+    invite: {
+      lead: string;
+      /** Used on the blank letter, when there are no notes yet. */
+      emptyLead: string;
+      note: string;
+      linkedin: string;
+      linkedinAriaLabel: string;
+    };
+    form: {
+      title: string;
+      intro: string;
+      whenPlaceholder: string;
+      recommendationHint: string;
+      permission: string;
+      /** Shown beside Send until the permission box is ticked. */
+      submitHint: string;
+      sent: string;
+      notReady: string;
+    };
   };
   contact: {
     headline: string;
@@ -62,7 +86,7 @@ export const site: SiteContent = {
     location: "United Kingdom",
   },
   email: "michaelausangaa@gmail.com",
-  links: { cv: "/CV.pdf", github: "https://github.com/Meekaylah", linkedin: "https://www.linkedin.com/in/michaela-usanga/", bookCall: "https://calendar.app.google/dHSEcLa4oybsQrjUA" },
+  links: { cv: "/CV.pdf", github: "https://github.com/Meekaylah", linkedin: "https://www.linkedin.com/in/michaela-usanga/", recommend: "https://www.linkedin.com/in/michaela-usanga/edit/forms/recommendation/write", bookCall: "https://calendar.app.google/dHSEcLa4oybsQrjUA" },
   help: {
     title: "How I can help",
     note: "pick whichever sounds like you",
@@ -86,6 +110,25 @@ export const site: SiteContent = {
         "Whatever you have in mind, I’d love to hear about it",
       ],
       cta: "Tell me about your project",
+    },
+  },
+  words: {
+    invite: {
+      lead: "Worked with me?",
+      emptyLead: "If we've worked together, I'd love to hear how it went.",
+      note: "Leave a note here",
+      linkedin: "write one on LinkedIn",
+      linkedinAriaLabel: "Write a recommendation on LinkedIn (opens in a new tab)",
+    },
+    form: {
+      title: "Leave a note",
+      intro: "If we've worked together, I'd love to hear how it went. I read every note before it goes on the page.",
+      whenPlaceholder: "e.g. 2024 to 2025",
+      recommendationHint: "2–4 sentences is perfect. What did we work on, and what was I like to work with?",
+      permission: "I'm happy for this to appear on michaelausanga.com with my name and role.",
+      submitHint: "Tick the box above to send",
+      sent: "Thank you, this means a lot. I'll read it, then add it to the page.",
+      notReady: "So close! This form isn't quite ready yet, so your note hasn't reached me.",
     },
   },
   contact: {
