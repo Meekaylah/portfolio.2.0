@@ -40,5 +40,6 @@ export async function POST(request: Request) {
        5. Commit the updated file to the branch
        6. Open a pull request into main
      Then return { ok: true } and drop the 501 below. */
+    //  START HERE
   return Response.json({ error: "Not ready yet" }, { status: 501 });
 }
